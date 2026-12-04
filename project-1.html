@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Project name // Max Costa</title>
+  <title>MOPP PCB // Max Costa</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -25,42 +25,51 @@
       <a class="back-link" href="index.html#projects">&larr; All projects</a>
 
       <header class="section-header">
-        <h1 class="section-title detail-title">Project name</h1>
-        <p class="section-sub">One-line summary of the project.</p>
+        <h1 class="section-title detail-title">Mosqito and Organism Purification Project PCB</h1>
+        <!-- <p class="section-sub">A PCB to control and monitor electrolysis through a closed-loop feeback system.</p> -->
         <ul class="chips detail-chips"><li>Firmware</li><li>PCB</li></ul>
       </header>
 
-      <div class="project-thumb detail-hero"><!-- <img src="images/project-1-hero.jpg" alt="Project name"> --><span>Hero image</span></div>
+      <div class="project-thumb detail-thumbnail"> <img src="images/project-1-thumbnail.png" alt="Project name"> <span>thumbnail image</span></div>
 
       <dl class="detail-meta">
-        <div><dt>Role</dt><dd>Your role</dd></div>
-        <div><dt>Timeframe</dt><dd>2025</dd></div>
+        <div><dt>Role</dt><dd>Single Developer</dd></div>
+        <div><dt>Timeframe</dt><dd>2025-2026</dd></div>
         <div><dt>Status</dt><dd>Complete</dd></div>
         <div><dt>Links</dt><dd><a href="#">GitHub</a> &middot; <a href="#">Demo</a></dd></div>
       </dl>
 
       <div class="block">
         <h2 class="block-title">Overview</h2>
-        <p class="prose">Placeholder: what the project is and why you built it.</p>
+        <p class="prose">A PCB to control and monitor electrolysis through a closed-loop feeback system.</p>
       </div>
       <div class="block">
         <h2 class="block-title">Goals and constraints</h2>
-        <p class="prose">Placeholder: the problem, requirements, and any limits on budget, size, power, or time.</p>
+        <p class="prose">Needed to be able to adjust a closed-loop feedback system by monitoring electrolysis output current and voltage over time.
+          Also needs to be open sourced and simple enough to be understood and built by others possibly without our hardware.
+        </p>
       </div>
       <div class="block">
         <h2 class="block-title">Design and build</h2>
-        <p class="prose">Placeholder: key design decisions, schematics, code structure, and what you tried along the way.</p>
+        <p class="prose">Uses a ATmega328PB-M as its main processor, I chose this becuase it is low power, low cost, and easily replicatable.
+          Contains two power zones, one 3.3v from a TPS63020DSJT IC for logic and control. 
+          The second is a variable voltage from a MT3608 controlled through a filtered PWM injection into its feedback pin. This is fed as the direct output for electrolysis.
+          Electrodes are attached to an H-Bridge setup to allow for polarity swapping to help clean electrodes passivley and not just on/off operation.
+          Has built in power pathing for solar charging via a BQ24075RGT IC, monitored and controlled by the central ATMEGA MCU.
+          An INA226 IC is used to monitor the current flow to the electrodes, and a voltage divider is used by the ATMEGA MCU to confirm the MT3608 output and tune it. 
+
+        </p>
       </div>
       <div class="block">
         <h2 class="block-title">Results</h2>
-        <p class="prose">Placeholder: what worked, measurements, and what you would improve next.</p>
+        <p class="prose">Voltage and current control worked as intended, with observed results reaching 90+% reductions in algal content.</p>
       </div>
       <div class="block">
         <h2 class="block-title">Gallery</h2>
         <div class="gallery">
-          <div class="project-thumb"><span>Image</span></div>
-          <div class="project-thumb"><span>Image</span></div>
-          <div class="project-thumb"><span>Image</span></div>
+          <div class="project-thumb"> <img src="images/project-1-img1.png" alt="Project name"> <span>Image</span></div>
+          <div class="project-thumb"> <img src="images/project-1-img2.png" alt="Project name"> <span>Image</span></div>
+          <div class="project-thumb"> <!-- <img src="images/project-1-img3.png" alt="Project name"> --> <span>Image</span></div>
         </div>
       </div>
     </div>
